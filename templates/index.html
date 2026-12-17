@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pakava</title> 
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css') }}">
+    </head>
+    <body> 
+
+        <h1>"Pakava" Virtual Music Instrument</h1>
+
+        <p>El hareketlerinle müzik yapmaya hazır mısın?</p>
+
+        <div class="camera-container">
+            <video id="camera" autoplay playsinline></video>
+
+            <canvas id="canvas"></canvas>
+        </div>
+
+        <p id="hand-status">El bekleniyor...</p>
+
+        <div class="buttons">
+            <button onclick="startCamera()">Kamerayı Başlat</button>
+            <button onclick="stopCamera()">Kamerayı Durdur</button>
+        </div>
+
+
+        <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+    </body>
+    </html>
