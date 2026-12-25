@@ -96,3 +96,6 @@ Kameranın çalışabilmesi için tarayıcıdan kamera erişimine izin verilmeli
 ## 📌 Geliştirme Amacı
 
 Bu proje kapsamında yapay zeka yardımıyla el hareketlerinin algılanması, gerçek zamanlı görüntü işleme, web arayüzü geliştirme ve tarayıcı üzerinden ses üretimi konularında uygulamalı deneyim kazanılması hedeflenmiştir.
+
+
+Pakava'yı denemek için: https://pakava.onrender.com/
