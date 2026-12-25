@@ -3,6 +3,8 @@ import cv2
 import mediapipe as mp
 import numpy as np
 import base64
+from flask import send_from_directory
+import os
 
 
 app = Flask(__name__)   #web app i olusturuyor
@@ -27,6 +29,13 @@ detector = HandLandmarker.create_from_options(options)
 def home():     #ana sayfa acıldıgında calısıyor
     return render_template("index.html")  #html dosyasını ekrana getiriyor
 
+@app.route("/models/hand_landmarker.task")
+def hand_model():
+
+    return send_from_directory(
+        os.path.join(app.root_path, "models"),
+        "hand_landmarker.task"
+    )
 
 @app.route("/detect", methods=["POST"])
 def detect():

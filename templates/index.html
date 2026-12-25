@@ -1,33 +1,140 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pakava</title> 
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css') }}">
-    </head>
-    <body> 
+    <title>Pakava | Virtual Music Instrument</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
-        <h1>"Pakava" Virtual Music Instrument</h1>
+<header class="navbar">
+    <div class="logo">PAKAVA<span>.</span></div>
+    <div class="nav-info">GESTURE CONTROLLED MUSIC</div>
+    <div class="live-status">
+        <span class="status-dot"></span>
+        SYSTEM READY
+    </div>
+</header>
 
-        <p>El hareketlerinle müzik yapmaya hazır mısın?</p>
+<main class="main-container">
 
-        <div class="camera-container">
-            <video id="camera" autoplay playsinline></video>
+    <section class="hero">
+        <p class="eyebrow">YOUR HANDS. YOUR MUSIC.</p>
+        <h1>Feel the music. <span>Create with gestures.</span></h1>
+        <p class="hero-description">
+            Ellerini kullanarak notalara hayat ver.
+            Sınırları olmayan yeni bir müzik deneyimine hoş geldin.
+        </p>
+    </section>
 
-            <canvas id="canvas"></canvas>
+    <section class="studio-grid">
+
+        <div class="instrument">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">01 / MOTION TRACKING</p>
+                    <h2>Hand Detection</h2>
+                </div>
+                <span class="live-label">● LIVE CAMERA</span>
+            </div>
+
+            <div class="camera-container">
+                <video id="camera" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <p id="hand-status">El bekleniyor...</p>
+
+            <div class="buttons">
+                <button class="start-button" onclick="startCamera()">
+                    Kamerayı Başlat
+                </button>
+                <button class="stop-button" onclick="stopCamera()">
+                    Kamerayı Durdur
+                </button>
+            </div>
         </div>
 
-        <p id="hand-status">El bekleniyor...</p>
+        <div class="sound-panel">
 
-        <div class="buttons">
-            <button onclick="startCamera()">Kamerayı Başlat</button>
-            <button onclick="stopCamera()">Kamerayı Durdur</button>
+            <div class="visualizer">
+                <p class="eyebrow">02 / AUDIO VISUALIZER</p>
+                <h2>Sound Waves</h2>
+
+                <div class="wave-container" id="wave-container">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+
+                <p class="visualizer-status" id="visualizer-status">
+                    WAITING FOR MUSIC
+                </p>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-item">
+                    <label for="sound-type">Enstrüman Sesi</label>
+                    <select id="sound-type">
+                        <option value="sine">Yumuşak Synth</option>
+                        <option value="triangle">Piyano Benzeri</option>
+                        <option value="square">Elektronik</option>
+                        <option value="sawtooth">Retro Synth</option>
+                    </select>
+                </div>
+
+                <div class="control-item">
+                    <label for="volume">Ses Seviyesi</label>
+                    <div class="volume-control">
+                        <input type="range" id="volume"
+                               min="0" max="100" value="15">
+                        <span id="volume-value">%15</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
+    </section>
 
-        <script src="{{ url_for('static', filename='script.js') }}">
-    </script>
+    <section class="note-section">
+        <div>
+            <p class="eyebrow">03 / MUSICAL NOTES</p>
+            <h2>Gesture to Sound</h2>
+        </div>
 
-    </body>
-    </html>
+        <div class="notes">
+            <div class="note" id="note-DO">✌️<span>DO</span></div>
+            <div class="note" id="note-RE">👍<span>RE</span></div>
+            <div class="note" id="note-MI">🖐️<span>Mİ</span></div>
+            <div class="note" id="note-FA">✊<span>FA</span></div>
+            <div class="note" id="note-SOL">🤘<span>SOL</span></div>
+            <div class="note" id="note-LA">☝️<span>LA</span></div>
+            <div class="note" id="note-SI">👌<span>Sİ</span></div>
+        </div>
+    </section>
+
+    <footer>
+        PAKAVA © 2026 — CREATE YOUR OWN SOUND
+    </footer>
+
+</main>
+
+<script type="module" src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
